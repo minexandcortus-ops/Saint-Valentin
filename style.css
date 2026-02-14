@@ -1,0 +1,208 @@
+:root {
+    --bg-color: #fce4ec;
+    --primary-color: #ff4081;
+    --text-color: #880e4f;
+    --btn-success: #4caf50;
+    --btn-danger: #f44336;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+body {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    /* Prevent selection while tapping */
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+}
+
+h1 {
+    color: var(--text-color);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    transition: opacity 0.5s;
+}
+
+.instruction {
+    color: #ad1457;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    opacity: 0.8;
+}
+
+.scene {
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.egg-wrapper {
+    cursor: pointer;
+    transition: transform 0.1s;
+    z-index: 10;
+    width: 220px;
+    /* Explicit width */
+    height: 270px;
+    /* Explicit height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+svg#egg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+}
+
+/* Shake Animations */
+.shake-small {
+    animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+.shake-hard {
+    animation: shakeHard 0.5s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
+    }
+}
+
+@keyframes shakeHard {
+
+    10%,
+    90% {
+        transform: translate3d(-3px, 0, 0) rotate(-3deg);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(5px, 0, 0) rotate(3deg);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-8px, 0, 0) rotate(-8deg);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(8px, 0, 0) rotate(8deg);
+    }
+}
+
+/* Dino Appearance */
+.dino-wrapper {
+    position: absolute;
+    bottom: 20px;
+    width: 200px;
+    transform: scale(0);
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+
+.dino-wrapper.popped {
+    transform: scale(1.2) translateY(-30px);
+}
+
+.btn {
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.5rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Broken Egg Parts Animation */
+.egg-broken-hide {
+    opacity: 0;
+    transform: scale(1.5);
+    transition: all 0.5s ease-out;
+}
+
+#bg-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-heart {
+    position: absolute;
+    color: rgba(255, 64, 129, 0.4);
+    font-size: 20px;
+    z-index: -1;
+    animation: floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}

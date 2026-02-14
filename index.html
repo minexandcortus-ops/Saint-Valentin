@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Une Surprise pour toi...</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1 id="main-text">Il semblerait que cet oeuf est sur le point d'éclore...</h1>
+        <p class="instruction">Donne lui quelques coups de pouce !</p>
+
+        <div class="scene">
+            <!-- The Egg -->
+            <div id="egg-wrapper" class="egg-wrapper">
+                <svg id="egg" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Egg Shape -->
+                    <defs>
+                        <clipPath id="egg-clip">
+                            <path
+                                d="M100 20 C 50 20 20 80 20 150 C 20 220 50 240 100 240 C 150 240 180 220 180 150 C 180 80 150 20 100 20 Z" />
+                        </clipPath>
+                    </defs>
+
+                    <g id="whole-egg">
+                        <!-- Shell Base -->
+                        <path
+                            d="M100 20 C 50 20 20 80 20 150 C 20 220 50 240 100 240 C 150 240 180 220 180 150 C 180 80 150 20 100 20 Z"
+                            fill="#fffbe0" stroke="#e0e0e0" stroke-width="2" />
+
+                        <!-- Spots (clipped to egg) -->
+                        <g clip-path="url(#egg-clip)">
+                            <circle cx="60" cy="80" r="15" fill="#ffecb3" />
+                            <circle cx="140" cy="100" r="20" fill="#ffecb3" />
+                            <circle cx="90" cy="160" r="25" fill="#ffecb3" />
+                            <circle cx="40" cy="200" r="10" fill="#ffecb3" />
+                            <circle cx="160" cy="190" r="12" fill="#ffecb3" />
+                        </g>
+
+                        <!-- Cracks (Initially Hidden) -->
+                        <g id="cracks" style="opacity: 0;">
+                            <path class="crack-1" d="M100 20 L 90 50 L 110 70" stroke="#8d6e63" stroke-width="3"
+                                fill="none" style="display: none;" />
+                            <path class="crack-2" d="M100 20 L 90 50 L 110 70 L 80 100" stroke="#8d6e63"
+                                stroke-width="3" fill="none" style="display: none;" />
+                            <path class="crack-3" d="M100 20 L 90 50 L 110 70 L 80 100 L 100 130 L 70 150"
+                                stroke="#8d6e63" stroke-width="4" fill="none" style="display: none;" />
+                        </g>
+                    </g>
+
+                    <!-- Top Half (for animation after hatch) -->
+                    <g id="egg-top" style="display: none;">
+                        <path d="M100 20 C 50 20 20 80 20 120 L 180 120 C 180 80 150 20 100 20 Z" fill="#fffbe0"
+                            stroke="#e0e0e0" stroke-width="2" />
+                        <circle cx="60" cy="80" r="15" fill="#ffecb3" clip-path="url(#egg-clip)" />
+                        <circle cx="140" cy="100" r="20" fill="#ffecb3" clip-path="url(#egg-clip)" />
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Baby Dino (Hidden inside/behind) -->
+            <div id="dino-wrapper" class="dino-wrapper hidden">
+                <img src="dino.png" id="dino" alt="Bébé Dino" style="width: 100%; height: auto;">
+            </div>
+        </div>
+
+        <!-- UI Removed (Button) -->
+        <div id="final-message" class="hidden">
+            <h2>Yeaaaaah ! <br> Je t'aime ! ❤️</h2>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
